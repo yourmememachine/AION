@@ -365,7 +365,11 @@ def _p_identity(payload, params):
 def _p_swap_ends(payload, params):
     if isinstance(payload, str) and len(payload) > 1:
         return payload[-1] + payload[1:-1] + payload[0]
-    raise _Inconsistent("swap_ends needs a string of length >= 2")
+    if isinstance(payload, (list, tuple)) and len(payload) > 1:
+        swapped = [payload[-1], *payload[1:-1], payload[0]]
+        return tuple(swapped) if isinstance(payload, tuple) else swapped
+    raise _Inconsistent(
+        "swap_ends needs a string or sequence of length >= 2")
 
 
 def _p_pick_kth(payload, params):
@@ -417,9 +421,44 @@ _PRIMS = {
 # Primitives searched by per-task induction on value tasks.
 VALUE_PRIMS = (
     "reverse", "sort", "sort_desc", "sum", "min", "max", "len",
-    "first", "last", "drop_first", "drop_last",
+    "first", "last", "drop_first", "drop_last", "swap_ends",
     "extrap_add", "extrap_add2", "extrap_mul",
 )
+
+# Payload-type separation for induction (Cycle 37): swap_ends
+# coincides with reverse on strings of length <= 3, so merely
+# widening the vocabulary would make short string-reverse tasks
+# ambiguous. In induction and version-space enumeration,
+# swap_ends programs are candidates ONLY when every episode
+# payload is a list/tuple — the payload type separates the two
+# hypotheses instead of letting them compete on strings. The
+# stored-principle path (factory string-transform shape) calls
+# run_program directly and is unaffected.
+_TYPED_PRIMS = {"swap_ends": (list, tuple)}
+
+
+def _program_eligible(program, episodes) -> bool:
+    for name in program:
+        kinds = _TYPED_PRIMS.get(name)
+        if kinds is not None and not all(
+                isinstance(payload, kinds)
+                for payload, _params, _exp in episodes):
+            return False
+    return True
+
+
+def _program_eligible_for_query(program, query) -> bool:
+    """Query-side half of the typed gate (Cycle 37 bug hunt):
+    episode eligibility alone would let a swap_ends program
+    induced from list examples fire on a string query, because
+    parse_fewshot imposes no type agreement between examples
+    and query. A typed program may only fire on a query of
+    the payload type it was gated on."""
+    for name in program:
+        kinds = _TYPED_PRIMS.get(name)
+        if kinds is not None and not isinstance(query, kinds):
+            return False
+    return True
 
 
 def run_program(program, payload, params=None):
@@ -457,6 +496,8 @@ def induce_program(episodes, max_depth: int = 2) -> list:
     for depth in range(1, max_depth + 1):
         found = []
         for program in itertools.product(VALUE_PRIMS, repeat=depth):
+            if not _program_eligible(program, episodes):
+                continue
             if _consistent(program, episodes):
                 found.append(program)
         if found:
@@ -482,6 +523,8 @@ def consistent_programs(episodes, max_depth: int = 3) -> list:
     found = []
     for depth in range(1, max_depth + 1):
         for program in itertools.product(VALUE_PRIMS, repeat=depth):
+            if not _program_eligible(program, episodes):
+                continue
             if _consistent(program, episodes):
                 found.append(program)
     return found
@@ -1003,6 +1046,8 @@ class TransferMemoryEngine:
         if not shortest:
             return "no_consistent_program", "no_consistent_program"
         for program in shortest:
+            if not _program_eligible_for_query(program, query):
+                continue
             try:
                 pred = _render_query(run_program(program, query, {}))
             except Exception:
@@ -1016,6 +1061,8 @@ class TransferMemoryEngine:
                                                max_depth=cap):
                 if len(program) <= len(shortest[0]):
                     continue  # shortest depth already checked in (b)
+                if not _program_eligible_for_query(program, query):
+                    continue
                 try:
                     pred = _render_query(
                         run_program(program, query, {}))
@@ -1074,6 +1121,8 @@ class TransferMemoryEngine:
         programs = induce_program(episodes, max_depth=3)
         induced_predictions = set()
         for program in programs:
+            if not _program_eligible_for_query(program, query):
+                continue
             try:
                 induced_predictions.add(
                     _render_query(run_program(program, query, {})))
