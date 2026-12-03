@@ -1,0 +1,18 @@
+{
+  "latest": [
+    "Counterfactual evidence swap: the same query flips its answer when the supplied evidence is swapped for the rival convention \u2014 60/60 paired flips in arithmetic and in string transformations, with silent no-evidence and contradictory-evidence controls",
+    "Evidence-gated string transformation solving: reverse-characters, reverse-words and upper-case candidates selected from supplied episodes, abstaining when evidence cannot decide",
+    "Evidence-gated arithmetic expression solving: expressions resolved from task-supplied evidence, abstaining when evidence cannot decide"
+  ],
+  "phase": "P3 in progress",
+  "phases_completed": [
+    "P0 Foundation",
+    "P1 Trustworthy Evaluation",
+    "P2 Memory"
+  ],
+  "project": "AION",
+  "repository": "https://github.com/yourmememachine/AION",
+  "tests": 2094,
+  "tests_skipped": 28,
+  "updated": "2026-12-03T05:07:46-07:00"
+}
