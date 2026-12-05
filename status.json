@@ -1,8 +1,12 @@
 {
   "latest": [
-    "Tier calibration report: genuine accuracy 1.00 in every confidence tier, while long-prefix trap families tier HIGH on all 120 items with zero correct \u2014 tiers state in-regime evidence strength, not a correctness probability",
-    "Counterfactual evidence swap: the same query flips its answer when the supplied evidence is swapped for the rival convention \u2014 60/60 paired flips in arithmetic and in string transformations, with silent no-evidence and contradictory-evidence controls",
-    "Evidence-gated string transformation solving: reverse-characters, reverse-words and upper-case candidates selected from supplied episodes, abstaining when evidence cannot decide"
+    "Cycle 47: depth-3 over a wider four-operation set — 64 sequences collapse to eight distinct functions including the identity, identified from evidence without ever defaulting to it (eight families at 1.00, nondisc silent, baseline silent on generic queries)",
+    "Full suite re-verified end to end twice: 2,143 tests, all passing (28 skipped) — the sealed-eval contention failure from the previous runs did not recur and is recorded as a load flake",
+    "Cycle 47 hunts: no wrong answers anywhere; two Medium evidence gaps found and fixed — the no-evidence claim now carries its scope (fixed-point queries answer by unanimous agreement), and measurement pooling is duplicate-aware for small key spaces",
+    "Depth-3 compositions: 27 operation sequences collapse to exactly six distinct functions — evidence identifies the function, never the sequence, with the same abstention discipline (six families at 1.00, nondisc silent, baseline silent)",
+    "Depth-3 compositions: 27 operation sequences collapse to exactly six distinct functions — evidence identifies the function, never the sequence, with the same abstention discipline (six families at 1.00, nondisc silent, baseline silent)",
+    "Tier calibration report: genuine accuracy 1.00 in every confidence tier, while long-prefix trap families tier HIGH on all 120 items with zero correct — tiers state in-regime evidence strength, not a correctness probability",
+    "Counterfactual evidence swap: the same query flips its answer when the supplied evidence is swapped for the rival convention — 60/60 paired flips in arithmetic and in string transformations, with silent no-evidence and contradictory-evidence controls"
   ],
   "phase": "P3 in progress",
   "phases_completed": [
@@ -12,7 +16,7 @@
   ],
   "project": "AION",
   "repository": "https://github.com/yourmememachine/AION",
-  "tests": 2105,
+  "tests": 2143,
   "tests_skipped": 28,
-  "updated": "2026-12-03T17:08:10-07:00"
+  "updated": "2026-12-05T02:24:03.181447+00:00"
 }
