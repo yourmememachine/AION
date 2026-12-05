@@ -1,7 +1,7 @@
 {
-  "tests": 2143,
+  "tests": 2165,
   "tests_skipped": 28,
-  "updated": "2026-12-05T05:19:49.418576-07:00",
+  "updated": "2026-12-05T07:15:24.466501-07:00",
   "phase": "P3 in progress",
   "phases_completed": [
     "P0 Foundation",
@@ -9,9 +9,9 @@
     "P2 Memory"
   ],
   "latest": [
+    "Depth-4 compositions: 81 sequences collapse to six distinct functions -- the class COUNT is depth-invariant with depth 3 while the membership rotates by parity (identity and rev-each replace rev-chars and rev-words as the non-upper classes)",
     "Depth-3 compositions over a wider four-operation set: 64 sequences collapse to eight distinct functions, including the identity, identified from evidence without ever defaulting to it",
-    "Depth-3 compositions: 27 operation sequences collapse to exactly six distinct functions \u2014 evidence identifies the function, never the sequence, with the same abstention discipline",
-    "Counterfactual evidence swap: the same query flips its answer when the supplied evidence is swapped for the rival convention \u2014 60/60 paired flips in arithmetic and in string transformations, with silent no-evidence and contradictory-evidence controls"
+    "Depth-3 compositions: 27 operation sequences collapse to exactly six distinct functions \u2014 evidence identifies the function, never the sequence, with the same abstention discipline"
   ],
   "project": "AION",
   "repository": "https://github.com/yourmememachine/AION"
