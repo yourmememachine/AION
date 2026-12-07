@@ -1,7 +1,7 @@
 {
-  "tests": 2187,
+  "tests": 2210,
   "tests_skipped": 28,
-  "updated": "2026-12-06T05:06:03.520117-07:00",
+  "updated": "2026-12-06T17:10:42.225017-07:00",
   "phase": "P3 in progress",
   "phases_completed": [
     "P0 Foundation",
@@ -9,9 +9,9 @@
     "P2 Memory"
   ],
   "latest": [
+    "Depth-5 compositions over the three-operation set: 243 sequences collapse to six distinct functions -- the pre-registered parity prediction holds, with membership returning to the depth-3 set while the count stays at six",
     "Depth-4 compositions over the wider four-operation set: 256 sequences collapse to eight distinct functions -- both the count and the membership are depth-invariant with depth 3 over this set, unlike the three-operation set where only the count held",
-    "Depth-4 compositions: 81 sequences collapse to six distinct functions -- the class COUNT is depth-invariant with depth 3 while the membership rotates by parity (identity and rev-each replace rev-chars and rev-words as the non-upper classes)",
-    "Depth-3 compositions over a wider four-operation set: 64 sequences collapse to eight distinct functions, including the identity, identified from evidence without ever defaulting to it"
+    "Depth-4 compositions: 81 sequences collapse to six distinct functions -- the class count is depth-invariant with depth 3 while the membership rotates by parity (identity and rev-each replace rev-chars and rev-words as the non-upper classes)"
   ],
   "project": "AION",
   "repository": "https://github.com/yourmememachine/AION"
